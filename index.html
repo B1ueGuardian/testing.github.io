@@ -1,0 +1,373 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;CyberOS OS Terminal&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--bg-color: #050510;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--primary: #0ff; /* Cyan */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--secondary: #f0f; /* Magenta */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--accent: #ff0; /* Yellow */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--glass: rgba(5, 5, 16, 0.8);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>--border: 2px solid var(--primary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>* { box-sizing: border-box; user-select: none; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: 'Courier New', Courier, monospace;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: var(--bg-color);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #eee;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 100vh;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-image:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>linear-gradient(rgba(5, 5, 16, 0.9), rgba(5, 5, 16, 0.9)),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>repeating-linear-gradient(0deg, transparent, transparent 2px, #0ff1501a 4px, #0ff1501a 6px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>animation: scanline 8s linear infinite;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>@keyframes scanline {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>0% { background-position: 0 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>100% { background-position: 0 100%; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Desktop Icons */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.desktop {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gap: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.icon {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 64px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 70px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255, 255, 255, 0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transition: transform 0.2s, box-shadow 0.2s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.icon:hover {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>transform: translate(-2px, -5px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 10px var(--primary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.icon i { font-size: 32px; margin-bottom: 5px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.icon span { font-size: 12px; color: var(--primary); text-shadow: 0 0 5px var(--primary); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Window System */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.window {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: #1a1a2e;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 1px solid var(--primary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>inset 0 0 20px rgba(0, 255, 255, 0.1),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>0 10px 30px rgba(0, 0, 0, 0.8);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 6px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: none; /* Hidden by default */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>overflow: hidden;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 600px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 400px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.window.active { display: flex; z-index: 100; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.window.minimized { display: none; transform: scale(0.8); opacity: 0.5; top: 240px !important; left: calc(50% - 300px); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.title-bar {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: linear-gradient(90deg, #162447 0%, #2a3b5d 100%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 30px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 0 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid #3d2492;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.title { font-weight: bold; color: var(--primary); font-size: 14px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.window-controls { display: flex; gap: 5px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.control-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 12px; height: 12px; border-radius: 50%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: 1px solid #fff; font-size: 7px; line-height: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: center; cursor: pointer; padding-left: 2px; padding-right: 2px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-close { background-color: #ff5f56; color: white; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-min { background-color: #ffbd2e; color: black; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.btn-max { background-color: #28cafe; color: white; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.window-content {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flex-grow: 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 15px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>overflow: auto;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: relative;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* App Specifics */</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Calculator */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 10px; height: calc(100% - 45px); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.calc-screen {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>grid-column: span 4; background: #000; color: var(--accent);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex; align-items: flex-end; justify-content: flex-end;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 10px; font-size: 24px; word-wrap: break-word;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid #333;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.calc-btn {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: rgba(0, 255, 255, 0.1); border: 1px solid var(--primary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #fff; font-size: 14px; padding: 10px; cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.calc-btn:hover { background: var(--primary); color: #000; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.calc-op { color: var(--secondary); border-color: var(--secondary); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* Notepad */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.notepad-area {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 100%; height: calc(100% - 45px);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: transparent; border: none; resize: vertical; color: #ddd; font-family: monospace;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>outline: none; line-height: 1.5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* AI Widget System Tray */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.system-tray {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute; bottom: 10px; right: 10px; width: 350px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex; justify-content: space-between; align-items: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 10px; cursor: pointer; transition: all 0.3s;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.system-tray:hover { background: rgba(255, 255, 255, 0.1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.tray-icon { font-size: 24px; filter: drop-shadow(0 0 5px var(--primary)); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.ai-status { width: 100%; display: flex; justify-content: space-between; font-size: 11px; color: #aaa; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.ai-status::before { content: "["; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.ai-status::after { content: "]"; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* AI Message UI */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#ai-modal {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: none; position: absolute; bottom: 10px; left: 550px; /* Overlaps tray */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 400px; height: 350px; background: rgba(10, 10, 20, 0.95);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 200; border: 1px solid var(--secondary);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* CRT Hazy Overlay */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.glow-overlay {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>position: absolute; top: 0; left: 0; width: 100%; height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>pointer-events: none; background: radial-gradient(circle, rgba(0,50,255,0.1) 0%, rgba(5,5,24,0) 70%);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>z-index: 999;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="glow-overlay"&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Desktop --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="desktop"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="icon" onclick="openApp('notepad')"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i&gt;📝&lt;/i&gt;&lt;span&gt;CyberNoted&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="icon" onclick="openApp('calculator')"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i&gt;🔢&lt;/i&gt;&lt;span&gt;Calc v2.0&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- AI Widget System Tray --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="system-tray" onclick="toggleAI()" title="Ask AI"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex; flex-direction:column; align-items:center;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i class="tray-icon"&gt;🤖&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="ai-status"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span&gt;AI CORE ONLINE&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span&gt;CPU: 12%&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Window 1: Notepad --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="app-notepad" class="window"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="title-bar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="title"&gt;CyberNoted v1.0&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="window-controls"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="control-btn btn-min" onclick="minimizeWindow('app-notepad')"&gt;_&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="control-btn btn-max" onclick="maximizeWindow('app-notepad')"&gt;□&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="control-btn btn-close" onclick="closeWindow('app-notepad', 'x')"&gt;✕&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="window-content"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;!-- Hidden inputs to save notes --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="note-input-1" style="display:none;" oninput="saveNote(this)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;textarea class="notepad-area" placeholder="Enter data..." oninput="saveNote(this)"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Window 2: Calculator --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="app-calculator" class="window"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="title-bar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="title"&gt;Calculator&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="window-controls"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="control-btn btn-min" onclick="minimizeWindow('app-calculator')"&gt;_&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="control-btn btn-max" onclick="maximizeWindow('app-calculator')"&gt;□&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="control-btn btn-close" onclick="closeWindow('app-calculator', 'x')"&gt;✕&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="window-content"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input type="text" class="calc-screen" id="calc-display" readonly value="0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="calc-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Generated by Calc Script --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;!-- Buttons logic handled by script for clean HTML --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- AI Chat Modal --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="ai-modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="title-bar" style="height: 16px; background: none; border:none;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="title" style="color:#f0f"&gt;AI CHAT SESSION&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="padding: 10px; height: 100%; overflow-y: auto; font-size: 12px;" id="ai-history"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div style="color: var(--primary); margin-bottom: 5px;"&gt;SYSTEM: Waiting for input...&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 10px; display: flex;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="ai-input" style="background:#000; border:1px solid #333; color:white; padding: 5px; width: 60%;" placeholder="Ask AI..."&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button style="background:#f0f; border:none; color:black; padding:5px 10px; font-weight:bold;" onclick="sendAI()"&gt;&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- Desktop State Management ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let zIndexCounter = 10;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function bringToFront(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const win = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(win) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.zIndex = ++zIndexCounter;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function openApp(appId) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const win = document.getElementById('app-' + appId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>win.style.display = 'flex';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>bringToFront(win.id);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Calculate window positioning relative to desktop (handling maximization)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (win.id === 'app-calculator' || win.id === 'app-notepad') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Logic handled in specific app init logic</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function minimizeWindow(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const win = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Find the title bar to set its height relative to content, then hide</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const titleBar = win.querySelector('.title-bar');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Temporarily change display to hidden, but keep geometry visible (minimized)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>win.style.display = 'none';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Reset to default CSS class for minimized style (handled via margin or transform in specific styles)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// For simplicity, we reset display after a short delay or use classes.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let minimizedId = id + '-minimized';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(!document.getElementById(minimizedId)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>const minWin = document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>minWin.id = minimizedId;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>minWin.classList.add('window', 'minimized'); // Apply the .minimized class from CSS</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>minWin.appendChild(win); // Append content, or we duplicate it.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// To keep DOM clean, let's just use a 'minimized' class on the main window</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.className = win.className + " minimized";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Bring to front of the minimized version so clicking it brings main back</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const minWin = document.getElementById(minimizedId);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>bringToFront(minWin.id);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Re-attach main window to body logic? No, simpler:</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Remove minimized class on click.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function maximizeWindow(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const win = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(win.style.width === '100%') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Restore default size (if user dragged it) - simplified to just toggle full screen</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.width = '800px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.height = '500px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.top = '50px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.left = '50px';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.width = '100%';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.height = 'calc(100vh - 30px);'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.top = 'auto';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>win.style.left = '50px'; // Center or left</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function closeWindow(id, action) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (action === 'x') destroyApp('app-' + id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function destroyApp(appId) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>document.getElementById('app-' + appId).style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- Calculator Logic (Simulating a complex calculator) ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const calcBtns = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>["C", "CE"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>["sin", "cos", "tan", "log"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>["( ", ") ", "*", "/", "^2", "^3"],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>["7", "8", "9", "+/-"]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// We build the grid in JS to allow dynamic calculation of width/height</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function calcInit() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const grid = document.querySelector('.calc-grid');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// Clear existing if init called multiple times (safety) - not needed here.</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>calcBtns.forEach((row, rIndex) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>row.forEach((btnText, cIndex) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>const btn = document.createElement('button');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.innerText = btnText;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// Styling specific to button type (Grid layout expects row/col index)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.style.gridRow = rIndex + 2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.style.gridColumn = cIndex + 1;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>// Special handling for C and CE (C is top left, CE is below it)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>if(btnText === "sin") {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// sin needs to be in the first row, but it's index [1][0].</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// We manually placed sin in the grid structure.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>btn.onclick = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>// Highlight buttons on click</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>document.querySelectorAll('.calc-btn').forEach(b =&gt; b.style.opacity = '0.2');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>btn.style.opacity = '1';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>updateCalcButton(btnText);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>grid.appendChild(btn);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+</body>
+</html>
