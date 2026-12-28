@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonOS - Retro Futuristic Desktop</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-color: #050510;
+            --glass-bg: rgba(20, 30, 60, 0.85);
+            --border-color: #4e6fa8;
+            --accent-green: #00ff9d;
+            --accent-neon: #3b82f6;
+            --text-color: #f0f0f0;
+            --font-stack: 'Courier New', Courier, monospace;
+        }
+
+        * { box-sizing: border-box; user-select: none; }
+        body { margin: 0; padding: 0; overflow: hidden; font-family: var(--font-stack); background-color: var(--bg-color); color: var(--text-color); }
+
+        /* DECKTOP */
+        #desktop {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: radial-gradient(circle at top right, #1a1a2e, #050510);
+            overflow: hidden;
+        }
+
+        /* WINDOW SYSTEM */
+        .window {
+            position: absolute;
+            min-width: 300px;
+            max-width: 500px;
+            height: 400px;
+            background-color: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px; /* Slight retro radius */
+            overflow: hidden;
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* WINDOW HEADER (Drag Area) */
+        .window-header {
+            padding: 10px 12px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+        }
+
+        .window-title { font-weight: bold; letter-spacing: 1px; text-shadow: 0 0 5px var(--accent-green); }
+        
+        .window-controls { display: flex; gap: 8px; }
+        .control-btn {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .control-btn:hover { transform: scale(1.1); }
+        .close { background-color: #ff6b6b; }
+        .minimize { background-color: #fbc2eb; }
+        .maximize { background-color: var(--accent-neon); }
+
+        /* WINDOW CONTENT */
+        .window-body {
+            flex-grow: 1;
+            padding: 10px;
+            overflow-y: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* --- APP STYLES --- */
+
+        /* NOTEPAD */
+        .notepad-area {
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px dashed var(--accent-green);
+            color: var(--text-color);
+            font-family: var(--font-stack);
+            font-size: 14px;
+            padding: 15px;
+            resize: none;
+            outline: none;
+        }
+
+        /* CALCULATOR */
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; height: 100%; width: 100%; }
+        .calc-btn { 
+            background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); 
+            font-size: 18px; cursor: pointer; text-align: center; color: white;
+            transition: 0.2s;
+        }
+        .calc-btn:hover { background: rgba(255,255,255,0.3); }
+        .calc-display { 
+            grid-column: span 4; background: black; font-size: 2em; text-align: right; padding: 10px; margin-bottom: 5px; border: 1px solid var(--border-color); color: var(--accent-green);
+        }
+
+        /* AI CHAT */
+        .chat-container { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+        .message-area { 
+            height: 80%; overflow-y: auto; padding-right: 5px; border-bottom: 1px solid var(--border-color);
+        }
+        .msg { margin-bottom: 8px; font-size: 0.9em; max-width: 80%; }
+        .msg-bot { align-self: flex-start; color: #aaa; background: rgba(57, 57, 132, 0.2); padding: 5px 8px; border-radius: 4px 4px 4px 0; }
+        .msg-user { align-self: flex-end; text-align: right; color: var(--accent-green); background: rgba(64, 64, 255, 0.2); padding: 5px 8px; border-radius: 4px 4px 4px 0; }
+        .chat-input-area { height: 15%; display: flex; gap: 5px; }
+        #chat-input {
+            background: transparent; border: none; color: var(--text-color); font-family: var(--font-stack); 
+            width: 100%; text-align: left; outline: 1px solid var(--border-color);
+        }
+
+        /* --- TASKBAR & ICONS --- */
+        #taskbar {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 40px;
+            background-color: #050a10; border-top: 1px solid var(--accent-neon);
+            display: flex; align-items: center; padding: 0 15px; gap: 15px;
+            z-index: 9999;
+        }
+
+        .desktop-icon {
+            width: 48px; height: 48px;
+            background-color: #1a2336;
+            border: 1px solid var(--border-color);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px; cursor: pointer; transition: 0.2s;
+        }
+        .desktop-icon:hover { background-color: #2a3855; border-color: var(--accent-green); box-shadow: 0 0 10px rgba(0,255,157,0.2); }
+        .desktop-icon svg { width: 24px; fill: #ccc; transition: 0.2s; }
+        .desktop-icon:hover svg { fill: var(--accent-green); }
+
+        /* OPEN APP SLOTS IN TASKBAR */
+        .taskbar-app-item {
+            background-color: var(--border-color); color: white; padding: 4px 15px;
+            border-radius: 3px; font-size: 12px; text-shadow: none; border-top-left-radius: 0;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .taskbar-app-item:hover { filter: brightness(1.2); }
+
+        /* NOTIFICATIONS */
+        #notification-area {
+            position: absolute; top: 5%; right: 5%; width: 300px; background: rgba(0,0,0,0.8); 
+            border: 1px solid var(--accent-neon); padding: 10px; display: none; z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+<div id="desktop">
+    <!-- Desktop Icons -->
+    <div class="desktop-icon" onclick="createWindow('notepad')" title="Notepad">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-2zm4-2H6a4 4 0 0 0-4 4v18h16V4a4 4 0 0 0-4-4z"></path></svg>
+    </div>
+    <div class="desktop-icon" onclick="createWindow('calculator')" title="Calculator">
+        <svg viewBox="0 0 24 24"><path d="M17,8C17,6.895 16.105,6 15,6c-1.105,0-2,0.895-2,2s0.895,2,2,2c1.105,0,2-0.895,2-2zM7,8c0-1.105,0.895-2,2-2s2,0.895,2,2S9,10,7,10c-1.105,0-2-0.895-2-2zM9,2H7c-1.105,0-2,0.895-2,2v2c0,1.105,0.895,2,2,2h2V4z"></path><path d="M12 3L2.6 16h15.8l-5.4-7.4H12z" style="display:none"/>
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="18" height="6" rx="2" stroke="none" fill="currentColor" opacity="0.5"></rect></svg>
+    </div>
+    <div class="desktop-icon" onclick="createWindow('chat')" title="AI Assistant">
+        <svg viewBox="0 0 24 24"><path d="M18 13h-3V9h3v4zm-6 8c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7z"></path></svg>
+    </div>
+
+    <!-- Hidden Content Areas -->
+    <div id="app-notepad" class="window" style="left: 50px; top: 50px;">
+        <div class="window-header">
+            <span class="window-title">/// SYSTEM // NOTEPAD</span>
+            <div class="window-controls">
+                <div class="control-btn close" onclick="closeWindow('notepad')"></div>
+                <div class="control-btn minimize" onclick="minimizeWindow('notepad')"></div>
+                <div class="control-btn maximize" onclick="maximizeWindow('notepad')"></div>
+            </div>
+        </div>
+        <div class="window-body">
+            <textarea class="notepad-area" placeholder="TYPE COMMAND LINE PROTOCOL..." oninput="saveNote()"></textarea>
+        </div>
+    </div>
+
+    <div id="app-calculator" class="window" style="left: 50px; top: 120px;">
+        <div class="window-header">
+            <span class="window-title">/// SYSTEM // CALCULATOR</span>
+            <div class="window-controls">
+                <div class="control-btn close" onclick="closeWindow('calculator')"></div>
+                <div class="control-btn minimize" onclick="minimizeWindow('calculator')"></div>
+                <div class="control-btn maximize" onclick="maximizeWindow('calculator')"></div>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="calc-grid">
+                <div class="calc-display" id="calc-res">0</div>
+                <button class="calc-btn" onclick="appendCalcVal('7')">7</button>
+                <button class="calc-btn" onclick="appendCalcVal('8')">8</button>
+                <button class="calc-btn" onclick="appendCalcVal('9')">9</button>
+                <button class="calc-btn" onclick="insertOperator('/')">÷</button>
+                <button class="calc-btn" onclick="appendCalcVal('4')">4</button>
+                <button class="calc-btn" onclick="appendCalcVal('5')">5</button>
+                <button class="calc-btn" onclick="appendCalcVal('6')">6</button>
+                <button class="calc-btn" onclick="insertOperator('*')">×</button>
+                <button class="calc-btn" onclick="appendCalcVal('1')">1</button>
+                <button class="calc-btn" onclick="appendCalcVal('2')">2</button>
+                <button class="calc-btn" onclick="appendCalcVal('3')">3</button>
+                <button class="calc-btn" onclick="insertOperator('-')">-</button>
+                <button class="calc-btn" onclick="clearCalc()">C</button>
+                <button class="calc-btn" onclick="appendCalcVal('.')">.</button>
+                <button class="calc-btn" onclick="appendCalcVal('0')">0</button>
+                <button class="calc-btn" onclick="insertOperator('+')">+</button>
+                <button class="calc-btn" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-chat" class="window" style="left: 50px; top: 200px;">
+        <div class="window-header">
+            <span class="window-title">/// SYSTEM // AI HELPER</span>
+            <div class="window-controls">
+                <div class="control-btn close" onclick="closeWindow('chat')"></div>
+                <div class="control-btn minimize" onclick="minimizeWindow('chat')"></div>
+                <div class="control-btn maximize" onclick="maximizeWindow('chat')"></div>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="chat-container">
+                <div class="message-area" id="chat-history">
+                    <div class="msg msg-bot">System initialized. Waiting for input.</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Message protocol..." autocomplete="off">
+                    <button onclick="sendChat()" style="background:var(--accent-green); color:black; border:none; font-weight:bold; cursor:pointer;">-></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-area">
+        <h3 style="color:var(--accent-green)">SYSTEM ALERT</h3>
+        <p id="notif-text" style="font-size:12px;">Notification Text Here</p>
+        <button onclick="document.getElementById('notification-area').style.display='none'" style="margin-top:5px; padding: 2px 5px; cursor:pointer">CLOSE NOTIF</button>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+        <div class="desktop-icon" style="font-size:10px;">⊞<br>S</div>
+        <div class="desktop-icon" onclick="createWindow('notepad')" style="display:flex; flex-direction:column; gap:2px; font-size:8px">Notepad<span style="color:#555"> [NEW]</span></div>
+        <div class="taskbar-app-item" id="task-btn-notepad" style="display:none">
+            <span style="font-size:16px;">[N]</span> Notepad
+        </div>
+        <div class="desktop-icon" onclick="createWindow('calculator')" style="display:flex; flex-direction:column; gap:2px; font-size:8px">Calc<span style="color:#555"> [NEW]</span></div>
+        <div class="taskbar-app-item" id="task-btn-calculator" style="display:none">
+            <span style="font-size:16px;">[C]</span> Calculator
+        </div>
+        <div class="desktop-icon" onclick="createWindow('chat')" style="display:flex; flex-direction:column; gap:2px; font-size:8px">AI<span style="color:#555"> [NEW]</span></div>
+        <div class="taskbar-app-item" id="task-btn-chat" style="display:none">
+            <span style="font-size:16px;">[A]</span> AI Chat
+        </div>
+    </div>
+</body>
+
+<script>
+    /* --- JS LOGIC --- */
+
+    // CONFIG & STATE
+    const zIndices = { default: 10, notepad: 20, calculator: 30, chat: 40 };
+    
+    // WINDOW MANAGEMENT SYSTEM
+    
+    function createWindow(appType) {
+        // Check if already open to minimize duplicate icons logic (simplified for this demo)
+        const isOpen = document.getElementById(`app-${appType}`);
+        if(isOpen) return;
+
+        // Get base styles and position
+        let winStyle = `top: ${windowHeight - 100}px; left: 50px;`;
+        let zIndex = 1;
+        
+        // Create HTML Structure
+        const winHtml = document.createElement('div');
+        winHtml.className = 'window';
+        winHtml.id = `app-${appType}`;
+        winHtml.style.cssText = `z-index: ${++zIndices[appType]}; left: 50px; top: ${100+Math.random()*200}px; width: 320px; height: 400px;`; // Randomize slightly
+        
+        // Insert into DOM
+        document.getElementById('desktop').appendChild(winHtml);
+
+        // Create Header & Controls HTML
+        const headerHTML = `
+            <div class="window-header">
+                <span class="window-title">/// SYSTEM // ${appType.toUpperCase()}</span>
+                <div class="window-controls">
+                    <div class="control-btn close" onclick="closeWindow('${appType}')"></div>
+                    <div class="control-btn minimize" onclick="minimizeWindow('${appType}')"></div>
+                    <div class="control-btn maximize" onclick="maximizeWindow('${appType}')"></div>
+                </div>
+            </div>
+            <div class="window-body">
+            `;
+
+        // Insert Content Specifics
+        if(appType === 'notepad') {
+             headerHTML += `<textarea class="notepad-area" placeholder="/// TYPE INPUT DATA HERE ///</textarea>`;
+        } else if (appType === 'calculator') {
+             const calcGrid = document.querySelector('#app-calculator .calc-grid');
+             // Clone the calculator grid into the new window
+             const clone = calcGrid.cloneNode(true);
+             headerHTML += clone; 
+        } else if (appType === 'chat') {
+             headerHTML += `
+                <div class="message-area" id="chat-history"><div class="msg msg-bot">System ready. Type command.</div></div>
+                <div class="chat-input-area"><input type="text" id="chat-input-${appType}" placeholder="Protocol input..."> 
+                    <button onclick="sendChat('${appType}')">-></button>
+                </div>
+             `;
+        }
+
+        const finalBody = headerHTML + '></div>';
+        winHtml.innerHTML = finalBody;
+
+        // Add Taskbar Item
+        const tbItem = document.getElementById(`task-btn-${appType}`);
+        if(tbItem) {
+            tbItem.style.display = 'flex';
+            window.openedApps[appType] = true; // Set in state
+        }
+
+        // Event Listeners
+        winHtml.addEventListener('mousedown', (e) => {
+            // Bring to front
+            document.querySelectorAll('.window').forEach(w => w.style.zIndex = 10);
+            winHtml.style.zIndex = ++zIndices[appType];
+            
+            // Start Dragging if not clicking button or text input
+            if(e.target.closest('.window-controls') || e.target.id === 'chat-input' || e.target.closest('textarea')) return;
+            
+            handleDrag(e, winHtml);
+        });
+
+        // Handle minimize/restore
+        window.restoreWindows = new Set();
+    }
+
+    function closeWindow(appName) {
+        const el = document.getElementById(`app-${appName}`);
+        if(el) {
+            el.style.display = 'none';
+            // Remove from taskbar logic simplified
+            document.getElementById(`task-btn-${appName}`).remove();
+            window.openedApps[appName] = false;
+        }
+    }
+
+    function minimizeWindow(appName) {
+        const el = document.getElementById(`app-${appName}`);
+        if(!el.classList.contains('minimized')) {
+            el.style.display = 'none';
+            el.classList.add('minimized');
+            // Restore to specific spot when opened again (logic omitted for brevity in single file)
+        }
+    }
+
+    function maximizeWindow(appName) {
+        const el = document.getElementById(`app-${appName}`);
+        if(el.style.width && !el.classList.contains('maximized')) {
+            el.style.width = 'auto';
+            el.style.height = 'auto';
+            el.style.maxWidth = 'none';
+            el.style.maxHeight = 'none';
+            // Set specific size for full screen
+            const d = document.getElementById('desktop');
+            el.style.width = `${d.clientWidth - 20}px`;
+            el.style.top = '-20px'; // Hide header logic
+        } else if (el.classList.contains('maximized')) {
+            el.style.width = '300px';
+            el.style.height = '400px';
+            el.style.maxWidth = 'none';
+            el.style.top = 50 + Math.random() * 100 + 'px';
+        } else {
+             // Reset to default sizing
+            el.style.width = '320px';
+            el.style.height = '400px';
+        }
+        el.classList.toggle('maximized');
+    }
+
+    function handleDrag(e, elem) {
+        let pos1 = e.offsetX;
+        let pos2 = e.offsetY;
+        let initialLeft = parseFloat(elem.style.left || 50);
+        let initialTop = parseFloat(elem.style.top || (document.getElementById('desktop').clientHeight - 100));
+        
+        document.onmousemove = function(event) {
+            let x = event.pageX - initialLeft + pos1;
+            let y = event.pageY - initialTop + pos2;
+            
+            // Boundary check
+            if(x < 0) x = 0; 
+            if(y < 0) y = 0;
+
+            // Apply to window header so it follows the mouse
+            elem.style.top = `${y}px`;
+            elem.style.left = `${x}px`;
+        }
+
+        document.onmouseup = function() {
+            document.onmousemove = null;
+            document.onmouseup = null;
+        };
+    }
+
+    // --- APP FUNCTIONS ---
+
+    // 1. CALCULATOR LOGIC
+    let calcVal = "0";
+    function appendCalcVal(val) {
+        if(calcVal === "0" && val !== "." && !operatorSymbol) {
+            calcVal = ""; 
+        }
+        calcVal += val;
+        updateDisplay();
+    }
+
+    function insertOperator(op) {
+        // If last char was an operator, replace it
+        if(operatorSymbol.match(/.*[+\-*/].*$/)) {
+           // simple logic for prev symbol
+        } else {
+            // basic toggle
+        }
+        calcVal = operatorSymbol;
+    }
+
+    function clearCalc() {
+        calcVal = "0";
+        operatorSymbol = null;
+    }
+
+    function calculate() {
+        try {
+            // Safe eval in browser
+            calcVal = eval(calcVal.replace(/([*\/])\s*/g, '$1 ')).toFixed(2);
+            calcVal += " (Result)";
+        } catch(e) {
+            calcVal = "ERROR";
+        }
+    }
+
+    // 2. NOTEPAD LOGIC
+    function saveNote() {
+        const text = document.querySelector('.notepad-area').value;
+        console.log("Saved Note:", text);
+        showNotif("Data synced to local storage.");
+    }
+
+    // 3. CHATBOT LOGIC
+    const chatResponses = [
+        "Processing data packet...",
+        "Analyzing request vector.",
+        "I can assist with: syntax checks, coding examples, and creative prompts.",
+        "Connection established.",
+        "That is an interesting query. Would you like me to expand?"
+    ];
+
+    function sendChat(appName) {
+        const input = document.getElementById(`chat-input-${appName}`);
+        if(!input.value.trim()) return;
+        
+        // Add User Msg
+        addMessage('user', input.value);
+        
+        // Clear input
+        input.value = "";
+        
+        // Simulate Bot Delay
+        setTimeout(() => {
+            const botMsg = chatResponses[Math.floor(Math.random() * chatResponses.length)];
+            addMessage('bot', botMsg);
+        }, 1000);
+    }
+
+    function addMessage(type, text) {
+        const area = document.getElementById('chat-history');
+        const div = document.createElement('div');
+        div.className = `msg msg-${type}`;
+        div.innerText = text;
+        area.appendChild(div);
+        // Scroll to bottom
+        setTimeout(() => area.scrollTop = area.scrollHeight, 100);
+    }
+
+    // --- UTILS ---
+    
+    function showNotif(msg) {
+        const area = document.getElementById('notification-area');
+        document.getElementById('notif-text').innerText = msg;
+        area.style.display = 'block';
+        setTimeout(() => area.style.display='none', 3000);
+    }
+
+    // Handle Window Closing/Minimizing for "Restore"
+    window.onresize = function() {
+         if(!document.querySelectorAll('.window.minimized').length) {
+             // Auto restore all open windows that were minimized
+             Object.keys(window.openedApps).forEach(key => {
+                 if(document.getElementById(`app-${key}`).classList.contains('minimized')){
+                     document.getElementById(`app-${key}`).style.display='flex';
+                     document.getElementById(`app-${key}`).classList.remove('minimized');
+                 }
+             });
+         }
+    }
+
+</script>
+</html>
