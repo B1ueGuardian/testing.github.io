@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonOS - Retro Futuristic Desktop</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-color: #050510;
+            --glass-bg: rgba(20, 30, 60, 0.85);
+            --border-color: #4e6fa8;
+            --accent-green: #00ff9d;
+            --accent-neon: #3b82f6;
+            --text-color: #f0f0f0;
+            --font-stack: 'Courier New', Courier, monospace;
+        }
+
+        * { box-sizing: border-box; user-select: none; }
+        body { margin: 0; padding: 0; overflow: hidden; font-family: var(--font-stack); background-color: var(--bg-color); color: var(--text-color); }
+
+        /* DECKTOP */
+        #desktop {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: radial-gradient(circle at top right, #1a1a2e, #050510);
+            overflow: hidden;
+        }
+
+        /* WINDOW SYSTEM */
+        .window {
+            position: absolute;
+            min-width: 300px;
+            max-width: 500px;
+            height: 400px;
+            background-color: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px; /* Slight retro radius */
+            overflow: hidden;
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* WINDOW HEADER (Drag Area) */
+        .window-header {
+            padding: 10px 12px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+        }
+
+        .window-title { font-weight: bold; letter-spacing: 1px; text-shadow: 0 0 5px var(--accent-green); }
+        
+        .window-controls { display: flex; gap: 8px; }
+        .control-btn {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .control-btn:hover { transform: scale(1.1); }
+        .close { background-color: #ff6b6b; }
+        .minimize { background-color: #fbc2eb; }
+        .maximize { background-color: var(--accent-neon); }
+
+        /* WINDOW CONTENT */
+        .window-body {
+            flex-grow: 1;
+            padding: 10px;
+            overflow-y: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* --- APP STYLES --- */
+
+        /* NOTEPAD */
+        .notepad-area {
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px dashed var(--accent-green);
+            color: var(--text-color);
+            font-family: var(--font-stack);
+            font-size: 14px;
+            padding: 15px;
+            resize: none;
+            outline: none;
+        }
+
+        /* CALCULATOR */
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; height: 100%; width: 100%; }
+        .calc-btn { 
+            background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); 
+            font-size: 18px; cursor: pointer; text-align: center; color: white;
+            transition: 0.2s;
+        }
+        .calc-btn:hover { background: rgba(255,255,255,0.3); }
+        .calc-display { 
+            grid-column: span 4; background: black; font-size: 2em; text-align: right; padding: 10px; margin-bottom: 5px; border: 1px solid var(--border-color); color: var(--accent-green);
+        }
+
+        /* AI CHAT */
+        .chat-container { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+        .message-area { 
+            height: 80%; overflow-y: auto; padding-right: 5px; border-bottom: 1px solid var(--border-color);
+        }
+        .msg { margin-bottom: 8px; font-size: 0.9em; max-width: 80%; }
+        .msg-bot { align-self: flex-start; color: #aaa; background: rgba(57, 57, 132, 0.2); padding: 5px 8px; border-radius: 4px 4px 4px 0; }
+        .msg-user { align-self: flex-end; text-align: right; color: var(--accent-green); background: rgba(64, 64, 255, 0.2); padding: 5px 8px; border-radius: 4px 4px 4px 0; }
+        .chat-input-area { height: 15%; display: flex; gap: 5px; }
+        #chat-input {
+            background: transparent; border: none; color: var(--text-color); font-family: var(--font-stack); 
+            width: 100%; text-align: left; outline: 1px solid var(--border-color);
+        }
+
+        /* --- TASKBAR & ICONS --- */
+        #taskbar {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 40px;
+            background-color: #050a10; border-top: 1px solid var(--accent-neon);
+            display: flex; align-items: center; padding: 0 15px; gap: 15px;
+            z-index: 9999;
+        }
+
+        .desktop-icon {
+            width: 48px; height: 48px;
+            background-color: #1a2336;
+            border: 1px solid var(--border-color);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px; cursor: pointer; transition: 0.2s;
+        }
+        .desktop-icon:hover { background-color: #2a3855; border-color: var(--accent-green); box-shadow: 0 0 10px rgba(0,255,157,0.2); }
+        .desktop-icon svg { width: 24px; fill: #ccc; transition: 0.2s; }
+        .desktop-icon:hover svg { fill: var(--accent-green); }
+
+        /* OPEN APP SLOTS IN TASKBAR */
+        .taskbar-app-item {
+            background-color: var(--border-color); color: white; padding: 4px 15px;
+            border-radius: 3px; font-size: 12px; text-shadow: none; border-top-left-radius: 0;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .taskbar-app-item:hover { filter: brightness(1.2); }
+
+        /* NOTIFICATIONS */
+        #notification-area {
+            position: absolute; top: 5%; right: 5%; width: 300px; background: rgba(0,0,0,0.8); 
+            border: 1px solid var(--accent-neon); padding: 10px; display: none; z-index: 1000;
+        }
+            .window.maximized { left: 0 !important; top: 0 !important; width: 100% !important; max-width: none; height: calc(100% - 40px) !important; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+<div id="desktop">
+    <!-- Desktop Icons -->
+    <div class="desktop-icon" onclick="createWindow('notepad')" title="Notepad">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-2zm4-2H6a4 4 0 0 0-4 4v18h16V4a4 4 0 0 0-4-4z"></path></svg>
+    </div>
+    <div class="desktop-icon" onclick="createWindow('calculator')" title="Calculator">
+        <svg viewBox="0 0 24 24"><path d="M17,8C17,6.895 16.105,6 15,6c-1.105,0-2,0.895-2,2s0.895,2,2,2c1.105,0,2-0.895,2-2zM7,8c0-1.105,0.895-2,2-2s2,0.895,2,2S9,10,7,10c-1.105,0-2-0.895-2-2zM9,2H7c-1.105,0-2,0.895-2,2v2c0,1.105,0.895,2,2,2h2V4z"></path><path d="M12 3L2.6 16h15.8l-5.4-7.4H12z" style="display:none"/>
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="18" height="6" rx="2" stroke="none" fill="currentColor" opacity="0.5"></rect></svg>
+    </div>
+    <div class="desktop-icon" onclick="createWindow('chat')" title="AI Assistant">
+        <svg viewBox="0 0 24 24"><path d="M18 13h-3V9h3v4zm-6 8c-3.866 0-7-3.134-7-7s3.134-7 7-7 7 3.134 7 7-3.134 7-7 7z"></path></svg>
+    </div>
+
+    <!-- Hidden Content Areas -->
+    <div id="app-notepad" class="window" style="left: 50px; top: 50px;">
+        <div class="window-header">
+            <span class="window-title">/// SYSTEM // NOTEPAD</span>
+            <div class="window-controls">
+                <div class="control-btn close" onclick="closeWindow('notepad')"></div>
+                <div class="control-btn minimize" onclick="minimizeWindow('notepad')"></div>
+                <div class="control-btn maximize" onclick="maximizeWindow('notepad')"></div>
+            </div>
+        </div>
+        <div class="window-body">
+            <textarea class="notepad-area" placeholder="TYPE COMMAND LINE PROTOCOL..." oninput="saveNote()"></textarea>
+        </div>
+    </div>
+
+    <div id="app-calculator" class="window" style="left: 50px; top: 120px;">
+        <div class="window-header">
+            <span class="window-title">/// SYSTEM // CALCULATOR</span>
+            <div class="window-controls">
+                <div class="control-btn close" onclick="closeWindow('calculator')"></div>
+                <div class="control-btn minimize" onclick="minimizeWindow('calculator')"></div>
+                <div class="control-btn maximize" onclick="maximizeWindow('calculator')"></div>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="calc-grid">
+                <div class="calc-display" id="calc-res">0</div>
+                <button class="calc-btn" onclick="appendCalcVal('7')">7</button>
+                <button class="calc-btn" onclick="appendCalcVal('8')">8</button>
+                <button class="calc-btn" onclick="appendCalcVal('9')">9</button>
+                <button class="calc-btn" onclick="insertOperator('/')">÷</button>
+                <button class="calc-btn" onclick="appendCalcVal('4')">4</button>
+                <button class="calc-btn" onclick="appendCalcVal('5')">5</button>
+                <button class="calc-btn" onclick="appendCalcVal('6')">6</button>
+                <button class="calc-btn" onclick="insertOperator('*')">×</button>
+                <button class="calc-btn" onclick="appendCalcVal('1')">1</button>
+                <button class="calc-btn" onclick="appendCalcVal('2')">2</button>
+                <button class="calc-btn" onclick="appendCalcVal('3')">3</button>
+                <button class="calc-btn" onclick="insertOperator('-')">-</button>
+                <button class="calc-btn" onclick="clearCalc()">C</button>
+                <button class="calc-btn" onclick="appendCalcVal('.')">.</button>
+                <button class="calc-btn" onclick="appendCalcVal('0')">0</button>
+                <button class="calc-btn" onclick="insertOperator('+')">+</button>
+                <button class="calc-btn" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-chat" class="window" style="left: 50px; top: 200px;">
+        <div class="window-header">
+            <span class="window-title">/// SYSTEM // AI HELPER</span>
+            <div class="window-controls">
+                <div class="control-btn close" onclick="closeWindow('chat')"></div>
+                <div class="control-btn minimize" onclick="minimizeWindow('chat')"></div>
+                <div class="control-btn maximize" onclick="maximizeWindow('chat')"></div>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="chat-container">
+                <div class="message-area" id="chat-history">
+                    <div class="msg msg-bot">System initialized. Waiting for input.</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Message protocol..." autocomplete="off">
+                    <button onclick="sendChat()" style="background:var(--accent-green); color:black; border:none; font-weight:bold; cursor:pointer;">-></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-area">
+        <h3 style="color:var(--accent-green)">SYSTEM ALERT</h3>
+        <p id="notif-text" style="font-size:12px;">Notification Text Here</p>
+        <button onclick="document.getElementById('notification-area').style.display='none'" style="margin-top:5px; padding: 2px 5px; cursor:pointer">CLOSE NOTIF</button>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+        <div class="desktop-icon" style="font-size:10px;">⊞<br>S</div>
+        <div class="desktop-icon" onclick="createWindow('notepad')" style="display:flex; flex-direction:column; gap:2px; font-size:8px">Notepad<span style="color:#555"> [NEW]</span></div>
+        <div class="taskbar-app-item" id="task-btn-notepad" style="display:none">
+            <span style="font-size:16px;">[N]</span> Notepad
+        </div>
+        <div class="desktop-icon" onclick="createWindow('calculator')" style="display:flex; flex-direction:column; gap:2px; font-size:8px">Calc<span style="color:#555"> [NEW]</span></div>
+        <div class="taskbar-app-item" id="task-btn-calculator" style="display:none">
+            <span style="font-size:16px;">[C]</span> Calculator
+        </div>
+        <div class="desktop-icon" onclick="createWindow('chat')" style="display:flex; flex-direction:column; gap:2px; font-size:8px">AI<span style="color:#555"> [NEW]</span></div>
+        <div class="taskbar-app-item" id="task-btn-chat" style="display:none">
+            <span style="font-size:16px;">[A]</span> AI Chat
+        </div>
+    </div>
+</body>
+
+<script>
+    let topZ = 10;
+    const win = app => document.getElementById('app-' + app);
+    const tab = app => document.getElementById('task-btn-' + app);
+    const front = el => el.style.zIndex = ++topZ;
+
+    // WINDOWS
+    function createWindow(app) {
+        win(app).style.display = 'flex';
+        tab(app).style.display = 'flex';
+        front(win(app));
+    }
+    function closeWindow(app) {
+        win(app).style.display = 'none';
+        tab(app).style.display = 'none';
+    }
+    function minimizeWindow(app) { win(app).style.display = 'none'; }
+    function maximizeWindow(app) { win(app).classList.toggle('maximized'); front(win(app)); }
+
+    ['notepad', 'calculator', 'chat'].forEach(app => {
+        createWindow(app);
+        tab(app).onclick = () => createWindow(app);
+        win(app).addEventListener('pointerdown', () => front(win(app)));
+        const header = win(app).querySelector('.window-header');
+        header.style.touchAction = 'none';
+        header.addEventListener('pointerdown', e => {
+            if (e.target.closest('.window-controls') || win(app).classList.contains('maximized')) return;
+            const el = win(app), dx = e.clientX - el.offsetLeft, dy = e.clientY - el.offsetTop;
+            header.setPointerCapture(e.pointerId);
+            header.onpointermove = ev => {
+                el.style.left = Math.max(0, ev.clientX - dx) + 'px';
+                el.style.top = Math.max(0, ev.clientY - dy) + 'px';
+            };
+            header.onlostpointercapture = () => header.onpointermove = null;
+        });
+    });
+
+    // CALCULATOR
+    let expr = '', done = false;
+    const show = v => document.getElementById('calc-res').innerText = v;
+    function appendCalcVal(v) {
+        if (done) { expr = ''; done = false; }
+        if (v === '.' && /\.\d*$/.test(expr)) return;
+        expr += v;
+        show(expr);
+    }
+    function insertOperator(op) {
+        done = false;
+        expr = (expr || '0').replace(/[-+*\/]$/, '') + op;
+        show(expr);
+    }
+    function clearCalc() { expr = ''; done = false; show('0'); }
+    function calculate() {
+        if (!expr) return;
+        let result;
+        try {
+            const clean = expr.replace(/[-+*\/]$/, '').replace(/(^|[-+*\/])0+(?=\d)/g, '$1').replace(/-/g, ' - ');
+            result = Function('return ' + clean)();
+        } catch (e) { result = NaN; }
+        if (Number.isFinite(result)) { expr = String(+result.toFixed(10)); show(expr); }
+        else { expr = ''; show('ERROR'); }
+        done = true;
+    }
+
+    // NOTEPAD (saved in this browser)
+    const note = document.querySelector('.notepad-area');
+    try { note.value = localStorage.getItem('neonos-note') || ''; } catch (e) {}
+    function saveNote() { try { localStorage.setItem('neonos-note', note.value); } catch (e) {} }
+
+    // CHAT (pre-written replies)
+    const replies = ["Processing data packet...", "Analyzing request vector.", "Connection established.",
+        "That is an interesting query. Would you like me to expand?"];
+    function addMessage(type, text) {
+        const area = document.getElementById('chat-history');
+        const div = document.createElement('div');
+        div.className = 'msg msg-' + type;
+        div.innerText = text;
+        area.appendChild(div);
+        area.scrollTop = area.scrollHeight;
+    }
+    function sendChat() {
+        const input = document.getElementById('chat-input');
+        if (!input.value.trim()) return;
+        addMessage('user', input.value);
+        input.value = '';
+        setTimeout(() => addMessage('bot', replies[Math.floor(Math.random() * replies.length)]), 800);
+    }
+    document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+</script>
+</html>
